@@ -17,12 +17,12 @@
    ANTAMMALANG.ID — Professional Gold Commerce
 ================================================================ */
 :root {
-  --gold: #a08535;
-  --gold-light: #c4a44a;
-  --gold-dark: #7a6628;
-  --gold-accent: #bfa04a;
-  --gold-muted: rgba(160,133,53,.08);
-  --gold-border: rgba(160,133,53,.16);
+  --gold: #D4AF37;
+  --gold-light: #F3E5AB;
+  --gold-dark: #997A00;
+  --gold-accent: #E5C158;
+  --gold-muted: rgba(212,175,55,.08);
+  --gold-border: rgba(212,175,55,.25);
 
   --bg: #fafaf7;
   --bg-alt: #f3f2ed;
@@ -88,27 +88,28 @@ img{max-width:100%;display:block}
 @media(min-width:768px){.mx{padding:0 32px}}
 
 /* ======== NAV ======== */
-.topnav{position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--nav-h);background:rgba(250,250,247,.7);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border-bottom:1px solid transparent;transition:all .35s var(--ease)}
-.topnav.scrolled{background:rgba(250,250,247,.94);border-bottom-color:var(--line);box-shadow:0 1px 6px rgba(0,0,0,.03)}
-.topnav-in{display:flex;align-items:center;justify-content:space-between;height:100%}
+.topnav{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:1120px;z-index:1000;height:var(--nav-h);background:rgba(255,255,255,.7);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.8);border-radius:18px;box-shadow:0 4px 24px rgba(0,0,0,.04);transition:all .4s var(--ease)}
+.topnav.scrolled{background:rgba(255,255,255,.9);border-color:var(--gold-border);box-shadow:0 8px 32px rgba(0,0,0,.08);top:10px}
+.topnav-in{display:flex;align-items:center;justify-content:space-between;height:100%;padding:0 16px}
+@media(min-width:768px){.topnav-in{padding:0 24px}}
 .logo-wrap{display:flex;align-items:center;gap:10px}
-.logo-mark{width:34px;height:34px;border:1.5px solid var(--gold);border-radius:8px;display:grid;place-items:center;color:var(--gold);background:var(--gold-muted)}
-.logo-t{font-size:.875rem;font-weight:800;color:var(--text);letter-spacing:-.01em}
-.logo-s{font-size:.55rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--text-3)}
+.logo-mark{width:36px;height:36px;border:1.5px solid var(--gold);border-radius:10px;display:grid;place-items:center;color:var(--gold-dark);background:linear-gradient(135deg,var(--gold-light),#fff)}
+.logo-t{font-size:.9rem;font-weight:800;color:var(--text);letter-spacing:-.01em}
+.logo-s{font-size:.55rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--gold-dark)}
 
-.desk-nav{display:none;align-items:center;gap:24px}
-.desk-nav a{font-size:.78rem;font-weight:500;color:var(--text-3);transition:color .25s;padding:4px 0;position:relative}
-.desk-nav a:hover{color:var(--text)}
-.desk-nav a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1.5px;background:var(--gold);transition:width .3s var(--ease);border-radius:1px}
+.desk-nav{display:none;align-items:center;gap:28px}
+.desk-nav a{font-size:.78rem;font-weight:600;color:var(--text-3);transition:color .25s;padding:4px 0;position:relative}
+.desk-nav a:hover{color:var(--gold-dark)}
+.desk-nav a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--gold);transition:width .3s var(--ease);border-radius:2px}
 .desk-nav a:hover::after{width:100%}
 
-.nav-cta{display:none;padding:8px 18px;border-radius:8px;background:var(--text);color:#fff;font-size:.78rem;font-weight:600;transition:all .25s var(--ease);gap:6px;align-items:center}
-.nav-cta:hover{background:var(--bg-dark-3);box-shadow:var(--sh-md);transform:translateY(-1px)}
+.nav-cta{display:none;padding:10px 20px;border-radius:10px;background:var(--text);color:#fff;font-size:.78rem;font-weight:600;transition:all .3s var(--ease);gap:6px;align-items:center}
+.nav-cta:hover{background:var(--gold-dark);box-shadow:0 6px 20px rgba(153,122,0,.25);transform:translateY(-1px)}
 
-.burger{display:flex;flex-direction:column;gap:4px;width:34px;height:34px;justify-content:center;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--bg-card);transition:.2s}
-.burger:hover{border-color:var(--gold)}
-.burger span{display:block;width:15px;height:1.5px;background:var(--text);border-radius:1px;transition:.3s var(--ease)}
-.burger.open span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+.burger{display:flex;flex-direction:column;gap:4.5px;width:38px;height:38px;justify-content:center;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--bg-card);transition:.2s}
+.burger:hover{border-color:var(--gold);background:var(--gold-muted)}
+.burger span{display:block;width:16px;height:1.5px;background:var(--text);border-radius:1.5px;transition:.3s var(--ease)}
+.burger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
 .burger.open span:nth-child(2){opacity:0}
 .burger.open span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
 
@@ -537,13 +538,13 @@ function Nav({scrolled,menuOpen,setMenuOpen,go,close}){
           <div><div className="logo-t">Antam Malang</div><div className="logo-s">antammalang.id</div></div>
         </a>
         <nav className="desk-nav">{links.map(l=><a key={l.id} href={`#${l.id}`} onClick={go(l.id)}>{l.l}</a>)}</nav>
-        <div style={{display:'flex',alignItems:'center',gap:8}}>
-          <a href={WA_CHAT} target="_blank" rel="noopener" className="nav-cta"><IcoWa s={13}/> Chat Admin</a>
+        <div style={{display:'flex',alignItems:'center',gap:12}}>
+          <a href={WA_CHAT} target="_blank" rel="noopener" className="nav-cta"><IcoWa s={14}/> Chat Admin</a>
           <button className={`burger ${menuOpen?'open':''}`} onClick={()=>setMenuOpen(!menuOpen)} aria-label="Menu"><span/><span/><span/></button>
         </div>
       </div>
     </header>
-    <div className={`mob-menu ${menuOpen?'open':''}`}>
+    <div className={`mob-menu ${menuOpen?'open':''}`} style={{top:'calc(var(--nav-h) + 16px)'}}>
       <nav>
         {links.map(l=><a key={l.id} href={`#${l.id}`} onClick={go(l.id)}>{l.l}</a>)}
         <a href={WA_CHAT} target="_blank" rel="noopener" className="btn-gold" style={{marginTop:6,justifyContent:'center'}}>Chat via WhatsApp</a>
