@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antam Malang — Jual Beli Emas Antam Singosari | COD & Syariah</title>
+  <meta name="description" content="Jual beli emas Antam Logam Mulia di Singosari Malang. COD, No DP, akad wakalah sesuai syariah. Update harga harian & random sale." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet"/>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<style>
+/* ================================================================
+   ANTAMMALANG.ID — Professional Gold Commerce
+================================================================ */
+:root {
+  --gold: #a08535;
+  --gold-light: #c4a44a;
+  --gold-dark: #7a6628;
+  --gold-accent: #bfa04a;
+  --gold-muted: rgba(160,133,53,.08);
+  --gold-border: rgba(160,133,53,.16);
+
+  --bg: #fafaf7;
+  --bg-alt: #f3f2ed;
+  --bg-card: #ffffff;
+  --bg-dark: #141416;
+  --bg-dark-2: #1c1c1f;
+  --bg-dark-3: #242428;
+
+  --text: #1b1b1f;
+  --text-2: #484850;
+  --text-3: #74747e;
+  --text-4: #a0a0a8;
+  --text-inv: #f0f0f0;
+  --text-inv-2: rgba(255,255,255,.55);
+  --text-inv-3: rgba(255,255,255,.3);
+
+  --line: #e4e3dd;
+  --line-light: #eeedea;
+  --line-dark: rgba(255,255,255,.06);
+
+  --green: #2b7a3e;
+  --green-bg: #eef6f0;
+  --amber: #9a7118;
+  --amber-bg: #fdf7ec;
+  --red: #c53030;
+
+  --ff: 'Inter', system-ui, -apple-system, sans-serif;
+  --fh: 'Playfair Display', Georgia, serif;
+  --ease: cubic-bezier(.22,1,.36,1);
+  --maxw: 1120px;
+  --nav-h: 64px;
+  --r: 10px;
+  --r-lg: 16px;
+  --r-xl: 22px;
+  --sh: 0 1px 3px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.03);
+  --sh-md: 0 4px 12px rgba(0,0,0,.05);
+  --sh-lg: 0 8px 28px rgba(0,0,0,.07);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h)}
+body{font-family:var(--ff);font-size:15px;line-height:1.65;color:var(--text-2);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font:inherit;border:none;background:none;cursor:pointer}
+input,textarea,select{font:inherit}
+img{max-width:100%;display:block}
+::selection{background:rgba(160,133,53,.18);color:var(--text)}
+
+/* ======== ANIMATE ======== */
+.ao{opacity:0;transform:translateY(24px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.ao.vis{opacity:1;transform:none}
+.ao-r{opacity:0;transform:translateX(28px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.ao-r.vis{opacity:1;transform:none}
+.d1{transition-delay:.05s}.d2{transition-delay:.1s}.d3{transition-delay:.15s}
+.d4{transition-delay:.2s}.d5{transition-delay:.25s}.d6{transition-delay:.3s}.d7{transition-delay:.35s}
+
+@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ======== LAYOUT ======== */
+.mx{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+@media(min-width:768px){.mx{padding:0 32px}}
+
+/* ======== NAV ======== */
+.topnav{position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--nav-h);background:rgba(250,250,247,.7);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border-bottom:1px solid transparent;transition:all .35s var(--ease)}
+.topnav.scrolled{background:rgba(250,250,247,.94);border-bottom-color:var(--line);box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.topnav-in{display:flex;align-items:center;justify-content:space-between;height:100%}
+.logo-wrap{display:flex;align-items:center;gap:10px}
+.logo-mark{width:34px;height:34px;border:1.5px solid var(--gold);border-radius:8px;display:grid;place-items:center;color:var(--gold);background:var(--gold-muted)}
+.logo-t{font-size:.875rem;font-weight:800;color:var(--text);letter-spacing:-.01em}
+.logo-s{font-size:.55rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--text-3)}
+
+.desk-nav{display:none;align-items:center;gap:24px}
+.desk-nav a{font-size:.78rem;font-weight:500;color:var(--text-3);transition:color .25s;padding:4px 0;position:relative}
+.desk-nav a:hover{color:var(--text)}
+.desk-nav a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1.5px;background:var(--gold);transition:width .3s var(--ease);border-radius:1px}
+.desk-nav a:hover::after{width:100%}
+
+.nav-cta{display:none;padding:8px 18px;border-radius:8px;background:var(--text);color:#fff;font-size:.78rem;font-weight:600;transition:all .25s var(--ease);gap:6px;align-items:center}
+.nav-cta:hover{background:var(--bg-dark-3);box-shadow:var(--sh-md);transform:translateY(-1px)}
+
+.burger{display:flex;flex-direction:column;gap:4px;width:34px;height:34px;justify-content:center;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--bg-card);transition:.2s}
+.burger:hover{border-color:var(--gold)}
+.burger span{display:block;width:15px;height:1.5px;background:var(--text);border-radius:1px;transition:.3s var(--ease)}
+.burger.open span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+
+.mob-menu{position:fixed;top:var(--nav-h);left:0;right:0;z-index:999;background:rgba(250,250,247,.97);backdrop-filter:blur(16px);max-height:0;overflow:hidden;transition:max-height .45s var(--ease);border-bottom:1px solid var(--line)}
+.mob-menu.open{max-height:480px}
+.mob-menu nav{padding:8px 20px 20px;display:flex;flex-direction:column;gap:1px}
+.mob-menu a{display:block;padding:13px 14px;color:var(--text-2);font-size:.9rem;font-weight:500;border-radius:8px;transition:.2s}
+.mob-menu a:hover{background:var(--bg-alt);color:var(--text)}
+
+@media(min-width:768px){.desk-nav{display:flex}.nav-cta{display:inline-flex}.burger{display:none}}
+
+/* ======== HERO ======== */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;background:var(--bg-dark);overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-glow{position:absolute;width:500px;height:500px;border-radius:50%;filter:blur(120px);pointer-events:none}
+.hero-glow-1{top:-15%;left:5%;background:rgba(160,133,53,.06)}
+.hero-glow-2{bottom:-10%;right:8%;background:rgba(160,133,53,.04)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 55% 55% at 50% 45%,black 20%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse 55% 55% at 50% 45%,black 20%,transparent 70%)}
+
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr;gap:48px;padding-top:130px;padding-bottom:72px;align-items:center}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 9px;border-radius:100px;background:rgba(160,133,53,.07);border:1px solid rgba(160,133,53,.13);font-size:.7rem;font-weight:600;color:var(--gold-light);letter-spacing:.02em}
+.hero-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px rgba(43,122,62,.5);animation:pulse-dot 2s infinite}
+
+.hero h1{font-family:var(--fh);font-size:clamp(2rem,5vw,3.4rem);font-weight:400;line-height:1.12;color:var(--text-inv);letter-spacing:-.02em;margin-top:18px}
+.hero h1 em{font-style:italic;background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--gold-dark));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-desc{margin-top:16px;font-size:.9rem;line-height:1.75;color:var(--text-inv-2);max-width:440px}
+
+.hero-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.hero-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:6px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);font-size:.68rem;font-weight:600;color:var(--text-inv-2);letter-spacing:.01em}
+.hero-chip svg{width:12px;height:12px;color:var(--gold-accent);stroke-width:2.5}
+
+.hero-btns{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
+
+/* Buttons */
+.btn-gold{display:inline-flex;align-items:center;gap:7px;padding:12px 24px;border-radius:8px;font-size:.84rem;font-weight:600;background:var(--gold);color:#fff;transition:.3s var(--ease);border:none;cursor:pointer;text-decoration:none}
+.btn-gold:hover{background:var(--gold-light);box-shadow:0 4px 18px rgba(160,133,53,.25);transform:translateY(-1px)}
+.btn-ghost{display:inline-flex;align-items:center;gap:7px;padding:12px 24px;border-radius:8px;font-size:.84rem;font-weight:600;background:transparent;color:var(--text-inv-2);border:1.5px solid rgba(255,255,255,.1);transition:.3s var(--ease);cursor:pointer;text-decoration:none}
+.btn-ghost:hover{border-color:rgba(255,255,255,.25);color:var(--text-inv)}
+.btn-dark{display:inline-flex;align-items:center;gap:7px;padding:12px 24px;border-radius:8px;font-size:.84rem;font-weight:600;background:var(--text);color:#fff;transition:.3s var(--ease);border:none;cursor:pointer;text-decoration:none}
+.btn-dark:hover{background:var(--bg-dark-3);box-shadow:var(--sh-md);transform:translateY(-1px)}
+.btn-outline{display:inline-flex;align-items:center;gap:7px;padding:11px 24px;border-radius:8px;font-size:.84rem;font-weight:600;background:transparent;color:var(--text-2);border:1.5px solid var(--line);transition:.3s var(--ease);cursor:pointer;text-decoration:none}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+
+/* Hero Visual */
+.hero-visual{display:none;position:relative;justify-content:center;align-items:center}
+.hero-card{width:100%;max-width:340px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.05);border-radius:var(--r-xl);padding:28px 24px;backdrop-filter:blur(16px);position:relative;overflow:hidden}
+.hero-card::before{content:'';position:absolute;top:-1px;left:50%;transform:translateX(-50%);width:45%;height:1px;background:linear-gradient(90deg,transparent,var(--gold-accent),transparent)}
+.hero-card-label{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--gold-accent);margin-bottom:18px;display:flex;align-items:center;gap:6px}
+.hero-card-label .live-dot{width:5px;height:5px;border-radius:50%;background:var(--green);animation:pulse-dot 1.5s infinite}
+.hc-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.hc-row:last-child{border-bottom:none}
+.hc-row span{font-size:.78rem;color:var(--text-inv-3)}
+.hc-row strong{font-size:.84rem;font-weight:700;color:var(--text-inv);font-variant-numeric:tabular-nums}
+
+.hero-stats{margin-top:44px;display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(255,255,255,.04);border-radius:var(--r-lg);overflow:hidden;max-width:440px}
+.hero-stat{padding:18px;background:rgba(255,255,255,.012);transition:background .3s}
+.hero-stat:hover{background:rgba(255,255,255,.03)}
+.hero-stat strong{display:block;font-family:var(--fh);font-size:1.125rem;font-weight:500;color:var(--gold-light);line-height:1}
+.hero-stat span{display:block;font-size:.58rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text-inv-3);margin-top:4px}
+
+@media(min-width:1024px){
+  .hero-inner{grid-template-columns:1.1fr 1fr}
+  .hero-visual{display:flex}
+  .hero-stats{grid-template-columns:repeat(4,1fr)}
+}
+
+/* ======== MARQUEE ======== */
+.ticker{background:var(--bg-dark);border-top:1px solid rgba(160,133,53,.06);border-bottom:1px solid rgba(160,133,53,.06);padding:11px 0;overflow:hidden}
+.ticker-track{display:flex;width:max-content}
+.ticker-items{display:flex;gap:36px;padding-right:36px;animation:marquee 30s linear infinite}
+.ticker-items span{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(160,133,53,.18);white-space:nowrap}
+
+/* ======== SECTION ======== */
+.sec{padding:72px 0}
+@media(min-width:768px){.sec{padding:88px 0}}
+.sec-dark{background:var(--bg-dark)}
+.sec-alt{background:var(--bg-alt)}
+.sec-label{display:inline-flex;align-items:center;gap:8px;font-size:.6rem;font-weight:800;text-transform:uppercase;letter-spacing:.18em;color:var(--gold);margin-bottom:8px}
+.sec-label::before{content:'';width:18px;height:1.5px;background:var(--gold);border-radius:1px}
+.sec-title{font-family:var(--fh);font-size:clamp(1.35rem,2.8vw,1.95rem);font-weight:400;line-height:1.22;color:var(--text);letter-spacing:-.015em}
+.sec-title-w{color:var(--text-inv)}
+.sec-title em{font-style:italic;color:var(--gold)}
+.sec-desc{margin-top:8px;font-size:.85rem;color:var(--text-3);max-width:480px;line-height:1.7}
+.sec-head{margin-bottom:44px}
+.sec-center{text-align:center}
+.sec-center .sec-desc{margin-inline:auto}
+.sec-center .sec-label{justify-content:center}
+
+/* ======== HARGA ======== */
+.harga-grid{display:grid;grid-template-columns:1fr;gap:16px}
+.harga-main{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh)}
+.harga-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line-light);background:var(--bg-alt)}
+@media(min-width:640px){.harga-bar{padding:12px 24px}}
+.harga-live{display:flex;align-items:center;gap:7px;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-3)}
+.harga-live .dot{width:5px;height:5px;border-radius:50%;background:var(--green);animation:pulse-dot 1.5s infinite}
+.copy-btn{padding:5px 14px;border-radius:6px;border:1px solid var(--line);font-size:.72rem;font-weight:600;color:var(--text-3);transition:.25s;background:var(--bg-card)}
+.copy-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+.tbl{width:100%;border-collapse:collapse}
+.tbl thead th{text-align:left;padding:9px 16px;font-size:.6rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--text-4);background:var(--bg-alt);border-bottom:1px solid var(--line-light)}
+@media(min-width:640px){.tbl thead th{padding:9px 24px}}
+.tbl tbody td{padding:11px 16px;font-size:.84rem;border-bottom:1px solid var(--line-light);transition:background .2s;color:var(--text-2)}
+@media(min-width:640px){.tbl tbody td{padding:11px 24px}}
+.tbl tbody tr:last-child td{border-bottom:none}
+.tbl tbody tr:hover td{background:var(--gold-muted)}
+.tbl tbody td strong{font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+.tbl .row-pop td{background:var(--amber-bg)}
+.tbl .row-pop td:first-child{font-weight:600;color:var(--gold-dark)}
+
+.harga-ft{padding:14px 16px;border-top:1px solid var(--line-light);background:var(--bg-alt);display:flex;flex-direction:column;gap:10px}
+@media(min-width:640px){.harga-ft{padding:14px 24px}}
+.harga-ft p{font-size:.72rem;color:var(--text-3)}
+.harga-note{display:flex;align-items:flex-start;gap:8px;padding:9px 12px;border-radius:6px;background:var(--amber-bg);border:1px solid rgba(154,113,24,.1);font-size:.72rem;color:var(--amber);line-height:1.5}
+
+.bento-side{display:flex;flex-direction:column;gap:12px}
+.bento-card{border-radius:var(--r-lg);padding:20px;border:1px solid var(--line);background:var(--bg-card);box-shadow:var(--sh)}
+.bento-card h4{font-size:.8rem;font-weight:700;color:var(--text);margin-bottom:4px}
+.bento-card p{font-size:.78rem;color:var(--text-3);line-height:1.6}
+.bento-accent{background:linear-gradient(135deg,rgba(160,133,53,.03),rgba(160,133,53,.07));border-color:var(--gold-border)}
+.bento-accent h4{color:var(--gold-dark)}
+.bento-dark{background:var(--bg-dark);border-color:var(--bg-dark-3)}
+.bento-dark h4{color:var(--text-inv)}
+.bento-dark p{color:var(--text-inv-2)}
+
+.qp-row{display:flex;justify-content:space-between;padding:8px 0;font-size:.78rem;border-bottom:1px dashed var(--line-light)}
+.qp-row:last-child{border-bottom:none}
+.qp-row span{color:var(--text-3)}
+.qp-row strong{color:var(--text);font-variant-numeric:tabular-nums;font-weight:700}
+
+@media(min-width:768px){.harga-grid{grid-template-columns:1.5fr 1fr}}
+
+/* ======== FEATURES ======== */
+.feat-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.feat-item{padding:24px;border-radius:var(--r-lg);background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.04);transition:.4s var(--ease);position:relative;overflow:hidden}
+.feat-item:hover{border-color:rgba(160,133,53,.12);transform:translateY(-2px)}
+.feat-icon{width:40px;height:40px;border-radius:10px;background:rgba(160,133,53,.08);display:grid;place-items:center;color:var(--gold-accent);margin-bottom:14px}
+.feat-icon svg{width:20px;height:20px}
+.feat-t{font-size:.84rem;font-weight:700;color:var(--text-inv);margin-bottom:4px}
+.feat-d{font-size:.76rem;color:var(--text-inv-2);line-height:1.6}
+
+@media(min-width:640px){.feat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.feat-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* ======== SYARIAH ======== */
+.split{display:grid;grid-template-columns:1fr;gap:36px;align-items:start}
+.sy-list{display:flex;flex-direction:column;gap:8px;margin-top:20px}
+.sy-item{display:flex;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg-card);transition:.3s var(--ease)}
+.sy-item:hover{border-color:var(--gold-border);box-shadow:var(--sh)}
+.sy-icon{width:32px;height:32px;border-radius:8px;background:var(--gold-muted);display:grid;place-items:center;color:var(--gold);flex-shrink:0}
+.sy-icon svg{width:16px;height:16px}
+.sy-item strong{display:block;font-size:.78rem;color:var(--text);margin-bottom:1px}
+.sy-item p{font-size:.74rem;color:var(--text-3);line-height:1.55}
+
+.info-box{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;box-shadow:var(--sh)}
+.info-box h3{font-family:var(--fh);font-size:.95rem;color:var(--text);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--line-light)}
+.info-li{display:flex;flex-direction:column;gap:14px}
+.info-li li strong{display:block;font-size:.74rem;color:var(--gold-dark);margin-bottom:1px;font-weight:700}
+.info-li li p{font-size:.74rem;color:var(--text-3);line-height:1.55}
+.info-note{margin-top:16px;padding:9px 12px;border-radius:6px;background:var(--bg-alt);border:1px solid var(--line);font-size:.7rem;color:var(--text-3);line-height:1.5}
+
+@media(min-width:768px){.split{grid-template-columns:1.2fr 1fr}}
+
+/* ======== ORDER FORM ======== */
+.order-section{background:var(--bg-alt)}
+.order-grid{display:grid;grid-template-columns:1fr;gap:24px}
+.order-card{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;box-shadow:var(--sh-md)}
+.order-card h3{font-family:var(--fh);font-size:1rem;color:var(--text);margin-bottom:3px}
+.order-sub{font-size:.76rem;color:var(--text-3);margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--line-light)}
+
+.f-row{display:grid;grid-template-columns:1fr;gap:12px}
+.f-group{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.f-group label{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-3)}
+.f-group label .req{color:var(--red)}
+.f-group input,.f-group textarea,.f-group select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);transition:.25s;outline:none;font-size:.84rem}
+.f-group input:focus,.f-group textarea:focus,.f-group select:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(160,133,53,.08);background:var(--bg-card)}
+.f-group select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2374747e' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+.f-group textarea{resize:vertical;min-height:80px}
+
+.trust-bar{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line-light)}
+.trust-tag{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:4px;background:var(--green-bg);font-size:.6rem;font-weight:600;color:var(--green)}
+.trust-tag svg{width:10px;height:10px;stroke-width:2.5}
+
+/* QR Card */
+.qr-card{background:var(--bg-dark);border-radius:var(--r-lg);padding:24px;text-align:center;border:1px solid var(--bg-dark-3)}
+.qr-card h4{font-family:var(--fh);font-size:.9rem;color:var(--text-inv);margin-bottom:2px}
+.qr-sub{font-size:.7rem;color:var(--text-inv-3);margin-bottom:16px}
+.qr-card img{width:180px;height:180px;margin:0 auto;border-radius:10px;background:#fff;padding:10px;object-fit:contain}
+.qr-footer{margin-top:14px;font-size:.7rem;color:var(--text-inv-3);line-height:1.5}
+.qr-btn{display:inline-flex;align-items:center;gap:5px;margin-top:10px;padding:7px 16px;border-radius:6px;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.18);font-size:.72rem;font-weight:600;color:#25d366;transition:.25s}
+.qr-btn:hover{background:rgba(37,211,102,.16)}
+
+.why-card{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;box-shadow:var(--sh)}
+.why-card h4{font-size:.78rem;font-weight:700;color:var(--text);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line-light)}
+.why-item{display:flex;align-items:flex-start;gap:8px;padding:6px 0;font-size:.74rem;color:var(--text-2);line-height:1.5}
+.why-item svg{color:var(--gold);flex-shrink:0;margin-top:2px;width:13px;height:13px;stroke-width:2.5}
+
+.order-sidebar{display:flex;flex-direction:column;gap:12px}
+@media(min-width:640px){.f-row{grid-template-columns:1fr 1fr}}
+@media(min-width:768px){.order-grid{grid-template-columns:1.2fr 1fr}}
+
+/* ======== BUYBACK — MODERN TIMELINE ======== */
+.bb-layout{display:grid;grid-template-columns:1fr;gap:24px}
+.bb-process{position:relative}
+.bb-timeline{display:grid;grid-template-columns:1fr;gap:0}
+.bb-step{display:grid;grid-template-columns:48px 1fr;gap:0;position:relative}
+.bb-step-line{display:flex;flex-direction:column;align-items:center;position:relative}
+.bb-step-num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--fh);font-size:.9rem;font-weight:600;color:var(--bg-card);background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--gold-dark));position:relative;z-index:2;box-shadow:0 2px 10px rgba(160,133,53,.2);transition:.3s var(--ease)}
+.bb-step:hover .bb-step-num{transform:scale(1.08);box-shadow:0 4px 16px rgba(160,133,53,.3)}
+.bb-step-connector{width:2px;flex:1;background:linear-gradient(to bottom,var(--gold-border),var(--line));min-height:16px}
+.bb-step:last-child .bb-step-connector{display:none}
+.bb-step-body{padding:6px 0 28px 16px}
+.bb-step:last-child .bb-step-body{padding-bottom:0}
+.bb-step-title{font-size:.84rem;font-weight:700;color:var(--text);margin-bottom:3px;line-height:1.3}
+.bb-step-desc{font-size:.76rem;color:var(--text-3);line-height:1.6}
+.bb-step-tag{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:3px 8px;border-radius:4px;font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.bb-step-tag-gold{background:var(--gold-muted);color:var(--gold-dark);border:1px solid var(--gold-border)}
+.bb-step-tag-green{background:var(--green-bg);color:var(--green);border:1px solid rgba(43,122,62,.1)}
+
+.bb-req-card{background:var(--bg-dark);border:1px solid var(--bg-dark-3);border-radius:var(--r-xl);padding:28px 24px;position:relative;overflow:hidden}
+.bb-req-card::before{content:'';position:absolute;top:-1px;left:50%;transform:translateX(-50%);width:40%;height:1px;background:linear-gradient(90deg,transparent,var(--gold-accent),transparent)}
+.bb-req-card h3{font-family:var(--fh);font-size:.95rem;color:var(--text-inv);margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.bb-req-item{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.bb-req-item:last-child{border-bottom:none}
+.bb-req-icon{width:28px;height:28px;border-radius:7px;background:rgba(160,133,53,.1);display:grid;place-items:center;flex-shrink:0;color:var(--gold-accent)}
+.bb-req-icon svg{width:13px;height:13px;stroke-width:2.5}
+.bb-req-text{font-size:.76rem;color:var(--text-inv-2);line-height:1.5;padding-top:4px}
+.bb-req-note{margin-top:16px;padding:10px 12px;border-radius:8px;background:rgba(154,113,24,.08);border:1px solid rgba(154,113,24,.12);font-size:.7rem;color:rgba(196,164,74,.85);line-height:1.5;display:flex;align-items:flex-start;gap:7px}
+.bb-req-note svg{flex-shrink:0;margin-top:1px;color:rgba(196,164,74,.7)}
+.bb-req-cta{margin-top:16px}
+
+@media(min-width:768px){
+  .bb-layout{grid-template-columns:1.4fr 1fr;gap:28px;align-items:start}
+}
+@media(min-width:1024px){
+  .bb-timeline{grid-template-columns:repeat(4,1fr);gap:0}
+  .bb-step{grid-template-columns:1fr;grid-template-rows:auto 1fr;text-align:center}
+  .bb-step-line{flex-direction:row;width:100%}
+  .bb-step-num{margin:0 auto}
+  .bb-step-connector{width:auto;height:2px;flex:1;background:linear-gradient(to right,var(--gold-border),var(--line));min-height:auto;position:absolute;top:20px;left:calc(50% + 24px);right:calc(-50% + 24px);z-index:1}
+  .bb-step-body{padding:14px 8px 0;text-align:center}
+  .bb-step:last-child .bb-step-body{padding-bottom:0}
+}
+
+/* ======== FAQ ======== */
+.faq-wrap{display:grid;grid-template-columns:1fr;gap:24px}
+.faq-list{display:flex;flex-direction:column;gap:5px}
+.faq-item{border:1px solid var(--line);border-radius:var(--r);background:var(--bg-card);overflow:hidden;transition:border-color .25s}
+.faq-item[open]{border-color:var(--gold-border)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px;cursor:pointer;list-style:none;font-size:.78rem;font-weight:600;color:var(--text);transition:color .2s}
+.faq-q::-webkit-details-marker{display:none}
+.faq-q:hover{color:var(--gold-dark)}
+.faq-chevron{flex-shrink:0;color:var(--text-4);transition:transform .3s var(--ease),color .25s}
+.faq-item[open] .faq-chevron{transform:rotate(180deg);color:var(--gold)}
+.faq-a{padding:0 18px 14px;font-size:.76rem;color:var(--text-3);line-height:1.7}
+
+.faq-side{display:flex;flex-direction:column;gap:12px}
+.faq-help{background:var(--bg-alt);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;text-align:center}
+.faq-help h4{font-family:var(--fh);font-size:.9rem;color:var(--text);margin-bottom:6px}
+.faq-help p{font-size:.76rem;color:var(--text-3);margin-bottom:16px;line-height:1.6}
+
+@media(min-width:768px){.faq-wrap{grid-template-columns:1.4fr 1fr}}
+
+/* ======== KONTAK ======== */
+.kontak-grid{display:grid;grid-template-columns:1fr;gap:20px}
+.k-card{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;box-shadow:var(--sh)}
+.k-card h3{font-family:var(--fh);font-size:.9rem;color:var(--text);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--line-light)}
+.k-row{display:flex;align-items:flex-start;gap:10px;padding:9px 0}
+.k-row:not(:last-child){border-bottom:1px solid var(--line-light)}
+.k-ico{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--bg-alt);border:1px solid var(--line);color:var(--gold);flex-shrink:0}
+.k-ico svg{width:15px;height:15px}
+.k-label{font-size:.56rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--text-4);margin-bottom:1px}
+.k-val{font-size:.78rem;font-weight:500;color:var(--text)}
+
+.gallery-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.gallery-row img{width:100%;height:160px;object-fit:cover;border-radius:var(--r);border:1px solid var(--line)}
+@media(min-width:768px){.gallery-row img{height:200px}}
+
+.soc-row{display:flex;gap:6px;margin-top:14px}
+.soc-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:9px;border:1px solid var(--line);border-radius:8px;font-size:.72rem;font-weight:600;color:var(--text-3);background:var(--bg-card);transition:.25s}
+.soc-btn:hover{border-color:var(--gold-border);color:var(--gold-dark)}
+.soc-btn svg{width:14px;height:14px}
+
+@media(min-width:768px){.kontak-grid{grid-template-columns:1fr 1fr}}
+
+/* ======== CTA ======== */
+.cta-sec{padding:64px 0;background:var(--bg-dark);text-align:center;position:relative;overflow:hidden}
+.cta-sec::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:400px;height:400px;background:radial-gradient(circle,rgba(160,133,53,.05),transparent 60%)}
+.cta-inner{position:relative;z-index:1;max-width:480px;margin:0 auto}
+.cta-inner h2{font-family:var(--fh);font-size:clamp(1.2rem,2.5vw,1.65rem);color:var(--text-inv);margin-bottom:8px}
+.cta-inner h2 em{font-style:italic;color:var(--gold-light)}
+.cta-inner p{font-size:.84rem;color:var(--text-inv-2);margin-bottom:22px;line-height:1.65}
+.cta-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* ======== FOOTER ======== */
+.foot{background:var(--bg-dark);padding:44px 0 0;border-top:1px solid rgba(255,255,255,.03)}
+.foot-top{display:grid;grid-template-columns:1fr;gap:28px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.04)}
+.foot-about{font-size:.74rem;color:var(--text-inv-3);line-height:1.7;max-width:280px;margin-top:10px}
+.foot-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.foot-cols h4{font-size:.56rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--text-inv-3);margin-bottom:8px}
+.foot-cols a{display:block;font-size:.74rem;color:rgba(255,255,255,.35);margin-bottom:6px;transition:color .2s}
+.foot-cols a:hover{color:var(--gold-light)}
+.foot-bottom{padding:16px 0;font-size:.64rem;color:rgba(255,255,255,.18);display:flex;flex-direction:column;gap:2px}
+@media(min-width:768px){.foot-top{grid-template-columns:1.3fr 1fr}}
+
+/* ======== FAB ======== */
+.fab{position:fixed;bottom:20px;right:20px;z-index:900;width:48px;height:48px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 3px 16px rgba(37,211,102,.3);transition:.25s var(--ease)}
+.fab:hover{transform:scale(1.06);box-shadow:0 5px 22px rgba(37,211,102,.4)}
+.fab-tip{position:absolute;right:calc(100% + 8px);padding:5px 10px;background:var(--bg-dark);color:#fff;font-size:.66rem;font-weight:600;border-radius:6px;white-space:nowrap;opacity:0;transform:translateX(4px);transition:.25s var(--ease);pointer-events:none}
+.fab-tip::after{content:'';position:absolute;top:50%;right:-2.5px;transform:translateY(-50%) rotate(45deg);width:5px;height:5px;background:var(--bg-dark)}
+.fab:hover .fab-tip{opacity:1;transform:translateX(0)}
+
+/* ======== SCROLLBAR ======== */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--text-4)}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const{useState,useEffect,useRef}=React;
+
+/* SCROLL REVEAL */
+function useMultiReveal(){
+  const ref=useRef(null);
+  useEffect(()=>{
+    const el=ref.current;if(!el)return;
+    const items=el.querySelectorAll('.ao,.ao-r');
+    const ob=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');ob.unobserve(e.target)}})
+    },{threshold:.08,rootMargin:'0px 0px -20px 0px'});
+    items.forEach(i=>ob.observe(i));
+    return()=>ob.disconnect();
+  },[]);
+  return ref;
+}
+
+/* ICONS — Clean SVG, no emoji */
+const IcoArrow=()=><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>;
+const IcoCheck=()=><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M20 6L9 17l-5-5"/></svg>;
+const IcoChevron=()=><svg className="faq-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M6 9l6 6 6-6"/></svg>;
+const IcoWa=({s=22})=><svg width={s} height={s} viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-9.8 17.6L.6 23.4a.8.8 0 0 0 1 .9l5-1.3A11.5 11.5 0 1 0 12 .5Zm5.5 15.3c-.3-.1-1.7-.8-1.9-.9s-.5-.1-.7.2-.8.9-1 1.1-.4.2-.7.1a7.7 7.7 0 0 1-2.3-1.4 8.6 8.6 0 0 1-1.6-1.9c-.2-.3 0-.5.1-.6l.3-.3.2-.4c.1-.2 0-.4 0-.6l-.9-2c-.2-.5-.4-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.3 2.4 3.7 5.9 5c.8.3 1.5.5 2 .6.8.2 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.4.2-1.6-.1-.2-.3-.3-.6-.4Z"/></svg>;
+const IcoShield=()=><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>;
+const IcoAward=()=><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>;
+const IcoCert=()=><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>;
+const IcoRefresh=()=><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>;
+const IcoEye=()=><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>;
+const IcoTrending=()=><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>;
+const IcoMsg=()=><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>;
+const IcoHandshake=()=><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 0C1.46 6.7 1.33 10.28 4 13l8 8 8-8c2.67-2.72 2.54-6.3.42-8.42z"/></svg>;
+const IcoDoc=()=><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>;
+const IcoRepeat=()=><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>;
+const IcoCheckCircle=()=><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>;
+const IcoMap=()=><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>;
+const IcoPhone=()=><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>;
+const IcoClock=()=><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>;
+const IcoCalendar=()=><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>;
+const IcoIg=()=><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>;
+
+const WA_GROUP="https://chat.whatsapp.com/HHOXDxn0kcC3a5iNj0FCz7";
+const WA_CHAT="https://wa.me/6281212345678?text=Halo%20antammalang.id%2C%20saya%20ingin%20pesan%20emas%20Antam.";
+const IG_LINK="https://instagram.com/antammalang.id";
+
+/* HARGA — sesuai poster */
+const HARGA=[
+  {b:'0,5 gram',h:'Rp 1.475.000',pop:false},
+  {b:'1 gram',h:'Rp 2.755.000',pop:true},
+  {b:'2 gram',h:'Rp 5.320.000',pop:false},
+  {b:'3 gram',h:'Rp 7.850.000',pop:false},
+  {b:'5 gram',h:'Rp 13.120.000',pop:true},
+  {b:'10 gram',h:'Rp 26.020.000',pop:true},
+  {b:'25 gram',h:'Rp 64.550.000',pop:false}
+];
+const QP=['0,5 gram','1 gram','5 gram','10 gram'];
+const gp=b=>HARGA.find(h=>h.b===b)?.h||'—';
+
+/* ================================================================ APP ================================================================ */
+function App(){
+  const[scrolled,setScrolled]=useState(false);
+  const[menuOpen,setMenuOpen]=useState(false);
+  const[copied,setCopied]=useState(false);
+  const today=new Date().toLocaleDateString('id-ID',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+  useEffect(()=>{
+    const fn=()=>setScrolled(window.scrollY>40);
+    window.addEventListener('scroll',fn,{passive:true});fn();
+    return()=>window.removeEventListener('scroll',fn);
+  },[]);
+
+  const handleCopy=()=>{
+    const t=HARGA.map(h=>`${h.b}: ${h.h}`).join('\n');
+    navigator.clipboard.writeText(`Harga Emas ANTAM — ${today}\n\n${t}\n\n*Harga dapat berubah menyesuaikan perputaran stok\n\nantammalang.id`);
+    setCopied(true);setTimeout(()=>setCopied(false),2000);
+  };
+
+  const close=()=>setMenuOpen(false);
+  const go=id=>e=>{e.preventDefault();close();document.getElementById(id)?.scrollIntoView({behavior:'smooth'})};
+
+  return(<>
+    <Nav scrolled={scrolled} menuOpen={menuOpen} setMenuOpen={setMenuOpen} go={go} close={close}/>
+    <Hero go={go}/>
+    <TickerBar/>
+    <Harga today={today} copied={copied} handleCopy={handleCopy}/>
+    <Order/>
+    <Features/>
+    <Syariah/>
+    <Buyback/>
+    <Faq/>
+    <Kontak/>
+    <Cta/>
+    <Foot go={go}/>
+    <Fab/>
+  </>);
+}
+
+/* ====== NAV ====== */
+function Nav({scrolled,menuOpen,setMenuOpen,go,close}){
+  const links=[{id:'harga',l:'Harga'},{id:'order',l:'Pesan'},{id:'keunggulan',l:'Keunggulan'},{id:'syariah',l:'Syariah'},{id:'buyback',l:'Buyback'},{id:'faq',l:'FAQ'},{id:'kontak',l:'Kontak'}];
+  return(<>
+    <header className={`topnav ${scrolled?'scrolled':''}`}>
+      <div className="mx topnav-in">
+        <a href="#home" onClick={go('home')} className="logo-wrap">
+          <div className="logo-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><line x1="12" y1="22" x2="12" y2="15.5"/><line x1="22" y1="8.5" x2="12" y2="15.5"/><line x1="2" y1="8.5" x2="12" y2="15.5"/></svg></div>
+          <div><div className="logo-t">Antam Malang</div><div className="logo-s">antammalang.id</div></div>
+        </a>
+        <nav className="desk-nav">{links.map(l=><a key={l.id} href={`#${l.id}`} onClick={go(l.id)}>{l.l}</a>)}</nav>
+        <div style={{display:'flex',alignItems:'center',gap:8}}>
+          <a href={WA_CHAT} target="_blank" rel="noopener" className="nav-cta"><IcoWa s={13}/> Chat Admin</a>
+          <button className={`burger ${menuOpen?'open':''}`} onClick={()=>setMenuOpen(!menuOpen)} aria-label="Menu"><span/><span/><span/></button>
+        </div>
+      </div>
+    </header>
+    <div className={`mob-menu ${menuOpen?'open':''}`}>
+      <nav>
+        {links.map(l=><a key={l.id} href={`#${l.id}`} onClick={go(l.id)}>{l.l}</a>)}
+        <a href={WA_CHAT} target="_blank" rel="noopener" className="btn-gold" style={{marginTop:6,justifyContent:'center'}}>Chat via WhatsApp</a>
+      </nav>
+    </div>
+  </>);
+}
+
+/* ====== HERO ====== */
+function Hero({go}){
+  const r=useMultiReveal();
+  return(
+    <section id="home" className="hero" ref={r}>
+      <div className="hero-bg">
+        <div className="hero-glow hero-glow-1"/>
+        <div className="hero-glow hero-glow-2"/>
+        <div className="hero-grid"/>
+      </div>
+      <div className="mx hero-inner">
+        <div>
+          <div className="ao hero-tag"><span className="hero-dot"/>Terpercaya di Singosari, Malang</div>
+          <h1 className="ao d1">Jual Beli Emas<br/><em>Antam</em> Singosari<br/>Sesuai Syariah</h1>
+          <p className="ao d2 hero-desc">Emas batangan ANTAM Logam Mulia bersertifikat. Mengutamakan COD, No DP, pembelian online dengan akad wakalah. Update harga & random sale setiap hari.</p>
+          <div className="ao d3 hero-chips">
+            <span className="hero-chip"><IcoCheck/> COD</span>
+            <span className="hero-chip"><IcoCheck/> No DP</span>
+            <span className="hero-chip"><IcoCheck/> Akad Wakalah</span>
+            <span className="hero-chip"><IcoCheck/> Random Sale</span>
+          </div>
+          <div className="ao d4 hero-btns">
+            <a href="#harga" onClick={go('harga')} className="btn-gold">Cek Harga Hari Ini <IcoArrow/></a>
+            <a href={WA_GROUP} target="_blank" rel="noopener" className="btn-ghost"><IcoWa s={14}/> Gabung Grup WA</a>
+          </div>
+          <div className="ao d5 hero-stats">
+            {[{v:'99.99%',l:'Kadar Emas'},{v:'LBMA',l:'Certified'},{v:'COD',l:'Pengiriman'},{v:'24K',l:'Pure Gold'}].map((m,i)=>(
+              <div className="hero-stat" key={i}><strong>{m.v}</strong><span>{m.l}</span></div>
+            ))}
+          </div>
+        </div>
+        <div className="hero-visual ao-r d3">
+          <div className="hero-card">
+            <div className="hero-card-label"><span className="live-dot"/>Harga Hari Ini</div>
+            {QP.map((b,i)=><div className="hc-row" key={i}><span>{b}</span><strong>{gp(b)}</strong></div>)}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ====== TICKER ====== */
+function TickerBar(){
+  const items=['Produk Resmi PT ANTAM','Bersertifikat LBMA','Transaksi Syariah','COD & No DP','Random Sale Tersedia','Update Harga Harian','Area Singosari Malang'];
+  const all=[...items,...items];
+  return(
+    <section className="ticker">
+      <div className="ticker-track">
+        <div className="ticker-items">{all.map((t,i)=><span key={i}>— {t}</span>)}</div>
+        <div className="ticker-items">{all.map((t,i)=><span key={'d'+i}>— {t}</span>)}</div>
+      </div>
+    </section>
+  );
+}
+
+/* ====== HARGA ====== */
+function Harga({today,copied,handleCopy}){
+  const r=useMultiReveal();
+  return(
+    <section id="harga" className="sec" ref={r}>
+      <div className="mx">
+        <div className="sec-head ao">
+          <div className="sec-label">Price List</div>
+          <h2 className="sec-title">Harga Emas ANTAM <em>Hari Ini</em></h2>
+          <p className="sec-desc">Update <strong style={{color:'var(--text)'}}>{today}</strong>. Harga dapat berubah menyesuaikan perputaran stok.</p>
+        </div>
+        <div className="harga-grid">
+          <div className="harga-main ao d1">
+            <div className="harga-bar">
+              <div className="harga-live"><span className="dot"/>Live Price</div>
+              <button className="copy-btn" onClick={handleCopy}>{copied?'Tersalin':'Salin Harga'}</button>
+            </div>
+            <table className="tbl">
+              <thead><tr><th>Berat</th><th>Harga</th><th style={{textAlign:'right'}}>Ket.</th></tr></thead>
+              <tbody>{HARGA.map((h,i)=>(
+                <tr key={i} className={h.pop?'row-pop':''}>
+                  <td>{h.b}</td>
+                  <td><strong>{h.h}</strong></td>
+                  <td style={{textAlign:'right',fontSize:'.68rem',color:'var(--text-4)'}}>{h.pop?'Populer':''}</td>
+                </tr>
+              ))}</tbody>
+            </table>
+            <div className="harga-ft">
+              <div className="harga-note">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{flexShrink:0,marginTop:1}}><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>Harga dapat berubah menyesuaikan perputaran stok. Minimum random sale Rp 10.000.</span>
+              </div>
+              <a href="#order" className="btn-dark" style={{justifyContent:'center',width:'100%'}}>Pesan Sekarang <IcoArrow/></a>
+            </div>
+          </div>
+          <div className="bento-side">
+            <div className="bento-card ao d2">
+              <h4 style={{fontFamily:'var(--fh)',fontSize:'.9rem',marginBottom:12,paddingBottom:8,borderBottom:'1px solid var(--line-light)'}}>Ringkasan Cepat</h4>
+              {QP.map((b,i)=><div className="qp-row" key={i}><span>{b}</span><strong>{gp(b)}</strong></div>)}
+            </div>
+            <div className="bento-card bento-accent ao d3">
+              <h4>Random Sale</h4>
+              <p>Dapatkan harga spesial mulai dari <strong style={{color:'var(--gold-dark)'}}>Rp 10.000</strong> melalui program random sale di grup WhatsApp kami.</p>
+            </div>
+            <div className="bento-card bento-dark ao d4">
+              <h4>Butuh Bantuan?</h4>
+              <p style={{marginBottom:10}}>Bingung pilih berat? Chat admin untuk rekomendasi sesuai budget.</p>
+              <a href={WA_CHAT} target="_blank" rel="noopener" className="btn-gold" style={{width:'100%',justifyContent:'center',fontSize:'.78rem',padding:'9px 18px'}}>Chat Admin</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ====== ORDER ====== */
+function Order(){
+  const r=useMultiReveal();
+  const[fd,setFd]=useState({nama:'',wa:'',alamat:'',berat:'',jumlah:'1',metode:'cod',pesan:''});
+  const[sent,setSent]=useState(false);
+  const ch=f=>e=>setFd(p=>({...p,[f]:e.target.value}));
+  const submit=e=>{
+    e.preventDefault();
+    const m=`Halo antammalang.id, saya ingin memesan emas Antam.%0A%0A*Nama:* ${fd.nama}%0A*No WA:* ${fd.wa}%0A*Alamat:* ${fd.alamat}%0A*Berat:* ${fd.berat}%0A*Jumlah:* ${fd.jumlah}%0A*Metode:* ${fd.metode==='cod'?'COD':fd.metode==='transfer'?'Transfer':'Random Sale'}%0A`+(fd.pesan?`*Pesan:* ${fd.pesan}%0A`:'');
+    window.open(`https://wa.me/6281212345678?text=${m}`,'_blank');
+    setSent(true);setTimeout(()=>setSent(false),3000);
+  };
+
+  return(
+    <section id="order" className="sec order-section" ref={r}>
+      <div className="mx">
+        <div className="sec-head ao">
+          <div className="sec-label">Form Pemesanan</div>
+          <h2 className="sec-title">Pesan Emas <em>ANTAM Sekarang</em></h2>
+          <p className="sec-desc">Isi form berikut untuk memesan. Admin akan menghubungi Anda via WhatsApp untuk konfirmasi.</p>
+        </div>
+        <div className="order-grid">
+          <form className="order-card ao d1" onSubmit={submit}>
+            <h3>Form Pemesanan Emas</h3>
+            <p className="order-sub">Lengkapi data di bawah. Pesanan akan diteruskan ke admin via WhatsApp.</p>
+            <div className="f-row">
+              <div className="f-group"><label>Nama Lengkap <span className="req">*</span></label><input type="text" placeholder="Nama lengkap Anda" required value={fd.nama} onChange={ch('nama')}/></div>
+              <div className="f-group"><label>No. WhatsApp <span className="req">*</span></label><input type="tel" placeholder="08xxxxxxxxxx" required value={fd.wa} onChange={ch('wa')}/></div>
+            </div>
+            <div className="f-group"><label>Alamat Pengiriman <span className="req">*</span></label><input type="text" placeholder="Alamat lengkap untuk COD/pengiriman" required value={fd.alamat} onChange={ch('alamat')}/></div>
+            <div className="f-row">
+              <div className="f-group">
+                <label>Pilihan Berat <span className="req">*</span></label>
+                <select required value={fd.berat} onChange={ch('berat')}>
+                  <option value="">Pilih Berat</option>
+                  {HARGA.map((h,i)=><option key={i} value={h.b}>{h.b} — {h.h}</option>)}
+                  <option value="random">Random Sale (mulai Rp 10.000)</option>
+                </select>
+              </div>
+              <div className="f-group"><label>Jumlah</label><input type="number" min="1" value={fd.jumlah} onChange={ch('jumlah')}/></div>
+            </div>
+            <div className="f-group">
+              <label>Metode Pembayaran</label>
+              <select value={fd.metode} onChange={ch('metode')}>
+                <option value="cod">COD (Bayar di Tempat)</option>
+                <option value="transfer">Transfer Bank</option>
+                <option value="random">Random Sale</option>
+              </select>
+            </div>
+            <div className="f-group"><label>Pesan Tambahan (Opsional)</label><textarea placeholder="Catatan tambahan..." value={fd.pesan} onChange={ch('pesan')}/></div>
+            <button type="submit" className={sent?"btn-gold":"btn-dark"} style={{width:'100%',justifyContent:'center'}}>
+              {sent?'Pesanan Terkirim':'Kirim Pesanan via WhatsApp'}{!sent&&<IcoArrow/>}
+            </button>
+            <div className="trust-bar">
+              <span className="trust-tag"><IcoShield/> 100% Asli</span>
+              <span className="trust-tag"><IcoCheck/> No DP</span>
+              <span className="trust-tag"><IcoCheck/> COD</span>
+              <span className="trust-tag"><IcoShield/> Bersertifikat</span>
+            </div>
+          </form>
+          <div className="order-sidebar">
+            <div className="qr-card ao-r d2">
+              <h4>Gabung Grup WhatsApp</h4>
+              <p className="qr-sub">PL & Sale Antammalang.id</p>
+              <img src="qrgrup.png" alt="QR Code Grup WhatsApp antammalang.id"/>
+              <p className="qr-footer">Scan QR atau klik tombol di bawah untuk bergabung ke grup WhatsApp</p>
+              <a href={WA_GROUP} target="_blank" rel="noopener" className="qr-btn"><IcoWa s={13}/> Gabung Grup</a>
+            </div>
+            <div className="why-card ao-r d3">
+              <h4>Mengapa Pesan di Kami?</h4>
+              <div className="why-item"><IcoCheck/><span><strong>COD</strong> — Bayar di tempat, lihat barang dulu</span></div>
+              <div className="why-item"><IcoCheck/><span><strong>No DP</strong> — Tanpa uang muka</span></div>
+              <div className="why-item"><IcoCheck/><span><strong>Akad Wakalah</strong> — Pembelian online sesuai syariah</span></div>
+              <div className="why-item"><IcoCheck/><span><strong>Random Sale</strong> — Harga spesial mulai Rp 10.000</span></div>
+              <div className="why-item"><IcoCheck/><span><strong>Sertifikat Resmi</strong> — Semua produk bersertifikat ANTAM</span></div>
+              <div className="why-item"><IcoCheck/><span><strong>Singosari, Malang</strong> — Lokasi terpercaya</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ====== FEATURES ====== */
+function Features(){
+  const r=useMultiReveal();
+  const feats=[
+    {icon:<IcoAward/>,t:'Standar LBMA',d:'Diakui oleh London Bullion Market Association. Diterima di pasar domestik dan internasional.'},
+    {icon:<IcoEye/>,t:'Teknologi CertiEye',d:'Kemasan modern dengan CertiEye. Scan QR pada kemasan untuk verifikasi keaslian secara instan.'},
+    {icon:<IcoRefresh/>,t:'Buyback Mudah',d:'Jual kembali di butik resmi Logam Mulia atau mitra terpercaya. Prosedur standar dan transparan.'},
+    {icon:<IcoCert/>,t:'Sertifikat Resmi',d:'Setiap batangan dilengkapi sertifikat asli PT ANTAM dengan nomor seri unik yang terverifikasi.'},
+    {icon:<IcoTrending/>,t:'Lindung Nilai',d:'Emas 24K terbukti menjadi lindung nilai terhadap inflasi dan ketidakpastian ekonomi.'},
+    {icon:<IcoMsg/>,t:'Konsultasi Gratis',d:'Tim kami siap membantu konsultasi pembelian, investasi, dan tukar tambah tanpa biaya.'}
+  ];
+  return(
+    <section id="keunggulan" className="sec sec-dark" ref={r}>
+      <div className="mx">
+        <div className="sec-head sec-center ao">
+          <div className="sec-label">Kenapa Antam Malang</div>
+          <h2 className="sec-title sec-title-w">Keunggulan Emas <em>ANTAM LM</em></h2>
+          <p className="sec-desc">Produk emas batangan resmi PT Aneka Tambang Tbk, kadar 99,99% (24K), bersertifikat internasional.</p>
+        </div>
+        <div className="feat-grid">
+          {feats.map((f,i)=>(
+            <div className={`feat-item ao d${i+1}`} key={i}>
+              <div className="feat-icon">{f.icon}</div>
+              <div className="feat-t">{f.t}</div>
+              <div className="feat-d">{f.d}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ====== SYARIAH ====== */
+function Syariah(){
+  const r=useMultiReveal();
+  const items=[
+    {icon:<IcoHandshake/>,t:'Akad Jual Beli Jelas',d:'Ijab-qabul transparan, objek dan harga jelas, tanpa gharar.'},
+    {icon:<IcoDoc/>,t:'Akad Wakalah Online',d:'Pembelian online menggunakan akad wakalah sesuai syariah, tanpa riba.'},
+    {icon:<IcoRepeat/>,t:'Tukar Tambah Aman',d:'Jual emas lama (tunai), beli emas baru (terpisah). Aman dari riba.'},
+    {icon:<IcoCheckCircle/>,t:'Barang Real & Sah',d:'Barang real, bersertifikat ANTAM, diterima sesuai kesepakatan.'}
+  ];
+  return(
+    <section id="syariah" className="sec" ref={r}>
+      <div className="mx">
+        <div className="split">
+          <div>
+            <div className="ao">
+              <div className="sec-label">Jaminan Syariah</div>
+              <h2 className="sec-title">Transaksi Sesuai <em>Kaidah Syariah</em></h2>
+              <p className="sec-desc">Kami berkomitmen menjalankan setiap transaksi sesuai ketentuan syariah, merujuk fatwa DSN-MUI. Jual beli emas secara offline dan online sesuai syariah tanpa riba.</p>
+            </div>
+            <div className="sy-list">
+              {items.map((s,i)=>(
+                <div className={`sy-item ao d${i+1}`} key={i}>
+                  <div className="sy-icon">{s.icon}</div>
+                  <div><strong>{s.t}</strong><p>{s.d}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="info-box ao-r d2">
+            <h3>Informasi Pajak</h3>
+            <ul className="info-li">
+              <li><strong>PPh 22 — 0,25%</strong><p>Sesuai ketentuan Kemenkeu (dengan pengecualian tertentu).</p></li>
+              <li><strong>PPh 21 Buyback</strong><p>1,5% (NPWP) / 3% (non-NPWP) — tidak final, sesuai aturan berlaku.</p></li>
+              <li><strong>Potongan Kondisi</strong><p>Kerusakan kemasan/sertifikat dapat dikenai potongan sesuai syarat toko.</p></li>
+            </ul>
+            <div className="info-note">Informasi pajak bersifat umum. Konsultasikan dengan petugas pajak untuk kondisi spesifik Anda.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ====== BUYBACK ====== */
+function Buyback(){
+  const r=useMultiReveal();
+  const steps=[
+    {n:'1',t:'Siapkan Emas',d:'Pastikan emas dalam kemasan utuh beserta sertifikat asli untuk mendapatkan nilai optimal.',tag:'Penting',tagType:'gold'},
+    {n:'2',t:'Verifikasi Keaslian',d:'Tim kami akan melakukan pengecekan fisik dan verifikasi keaslian emas Anda secara profesional.',tag:'15 Menit',tagType:'green'},
+    {n:'3',t:'Proses Pembayaran',d:'Pembayaran langsung via transfer bank atau tunai sesuai harga buyback yang berlaku saat itu.',tag:'Transparan',tagType:'gold'},
+    {n:'4',t:'Tukar atau Cairkan',d:'Gunakan dana untuk membeli emas baru (tukar tambah) atau cairkan seluruhnya.',tag:'Fleksibel',tagType:'green'}
+  ];
+  const reqs=[
+    'Emas ANTAM LM original dengan sertifikat',
+    'Kemasan tidak rusak (nilai lebih optimal)',
+    'KTP asli pemilik emas',
+    'Transaksi di toko atau via appointment'
+  ];
+  return(
+    <section id="buyback" className="sec sec-alt" ref={r}>
+      <div className="mx">
+        <div className="sec-head ao">
+          <div className="sec-label">Tukar Tambah</div>
+          <h2 className="sec-title">Proses Buyback <em>Mudah & Cepat</em></h2>
+          <p className="sec-desc">Empat langkah sederhana untuk menjual kembali emas Anda. Proses transparan dan sesuai kaidah syariah.</p>
+        </div>
+        <div className="bb-layout">
+          <div className="bb-process ao d1">
+            <div className="bb-timeline">
+              {steps.map((s,i)=>(
+                <div className="bb-step" key={i}>
+                  <div className="bb-step-line">
+                    <div className="bb-step-num">{s.n}</div>
+                    <div className="bb-step-connector"/>
+                  </div>
+                  <div className="bb-step-body">
+                    <div className="bb-step-title">{s.t}</div>
+                    <div className="bb-step-desc">{s.d}</div>
+                    <span className={`bb-step-tag bb-step-tag-${s.tagType}`}>{s.tag}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="bb-req-card ao-r d2">
+            <h3>Persyaratan</h3>
+            {reqs.map((r,i)=>(
+              <div className="bb-req-item" key={i}>
+                <div className="bb-req-icon"><IcoCheck/></div>
+                <div className="bb-req-text">{r}</div>
+              </div>
+            ))}
+            <div className="bb-req-note">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span>Proses verifikasi membutuhkan waktu kurang lebih 15 menit. Pastikan membawa dokumen lengkap.</span>
+            </div>
+            <div className="bb-req-cta">
+              <a href={WA_CHAT} target="_blank" rel="noopener" className="btn-gold" style={{width:'100%',justifyContent:'center',fontSize:'.78rem',padding:'10px 20px'}}>Jadwalkan Buyback <IcoArrow/></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ====== FAQ ====== */
+function Faq(){
+  const r=useMultiReveal();
+  const faqs=[
+    {q:'Di mana lokasi toko?',a:'Kami berlokasi di Singosari, Malang, Jawa Timur. Hubungi kami untuk alamat lengkap dan jadwal temu.'},
+    {q:'Berapa minimal pembelian?',a:'Mulai dari 0,5 gram untuk pembelian reguler. Untuk random sale, mulai dari Rp 10.000.'},
+    {q:'Apa itu akad wakalah?',a:'Akad wakalah adalah akad perwakilan. Untuk pembelian online, kami bertindak sebagai wakil untuk membelikan emas atas nama pembeli, sesuai syariah.'},
+    {q:'Bagaimana cara COD?',a:'Setelah pesan via WhatsApp, admin akan mengatur jadwal COD di lokasi yang disepakati. Bayar saat barang diterima, tanpa DP.'},
+    {q:'Apakah ada Random Sale?',a:'Ya, kami rutin mengadakan random sale di grup WhatsApp. Mulai dari Rp 10.000. Gabung grup WA kami untuk informasi terbaru.'},
+    {q:'Bagaimana cara buyback?',a:'Bawa emas ANTAM LM beserta sertifikat ke toko kami. Proses verifikasi kurang lebih 15 menit, pembayaran langsung.'}
+  ];
+  return(
+    <section id="faq" className="sec" ref={r}>
+      <div className="mx">
+        <div className="sec-head sec-center ao">
+          <div className="sec-label">FAQ</div>
+          <h2 className="sec-title">Pertanyaan <em>Umum</em></h2>
+          <p className="sec-desc">Hal-hal yang sering ditanyakan pelanggan kami.</p>
+        </div>
+        <div className="faq-wrap">
+          <div className="faq-list">
+            {faqs.map((f,i)=>(
+              <details className={`faq-item ao d${i+1}`} key={i}>
+                <summary className="faq-q">{f.q}<IcoChevron/></summary>
+                <div className="faq-a">{f.a}</div>
+              </details>
+            ))}
+          </div>
+          <div className="faq-side">
+            <div className="qr-card ao-r d2" style={{padding:'20px'}}>
+              <h4 style={{fontSize:'.84rem'}}>Update Harga Harian</h4>
+              <p className="qr-sub" style={{marginBottom:'12px'}}>Gabung grup WA untuk info harga dan random sale</p>
+              <img src="qrgrup.png" alt="QR Grup WhatsApp" style={{width:'150px',height:'150px',padding:'8px'}}/>
+              <a href={WA_GROUP} target="_blank" rel="noopener" className="qr-btn" style={{marginTop:'12px'}}><IcoWa s={12}/> Gabung Grup</a>
+            </div>
+            <div className="faq-help ao-r d3">
+              <h4>Masih Ada Pertanyaan?</h4>
+              <p>Tim kami siap membantu menjawab semua pertanyaan Anda.</p>
+              <a href={WA_CHAT} target="_blank" rel="noopener" className="btn-dark" style={{width:'100%',justifyContent:'center',fontSize:'.78rem',padding:'9px'}}><IcoWa s={13}/> Chat Admin</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ====== KONTAK ====== */
+function Kontak(){
+  const r=useMultiReveal();
+  return(
+    <section id="kontak" className="sec sec-alt" ref={r}>
+      <div className="mx">
+        <div className="sec-head ao">
+          <div className="sec-label">Hubungi Kami</div>
+          <h2 className="sec-title">Mulai Investasi <em>Sekarang</em></h2>
+          <p className="sec-desc">Konsultasi gratis, tanpa komitmen.</p>
+        </div>
+        <div className="kontak-grid">
+          <div>
+            <div className="k-card ao d1">
+              <h3>Informasi Kontak</h3>
+              <div className="k-row">
+                <div className="k-ico"><IcoMap/></div>
+                <div><div className="k-label">Lokasi</div><div className="k-val">Singosari, Malang, Jawa Timur</div></div>
+              </div>
+              <div className="k-row">
+                <div className="k-ico"><IcoPhone/></div>
+                <div><div className="k-label">WhatsApp</div><div className="k-val">Chat via WhatsApp</div></div>
+              </div>
+              <div className="k-row">
+                <div className="k-ico"><IcoClock/></div>
+                <div><div className="k-label">Layanan</div><div className="k-val">COD, No DP, Akad Wakalah</div></div>
+              </div>
+              <div className="k-row" style={{borderBottom:'none'}}>
+                <div className="k-ico"><IcoCalendar/></div>
+                <div><div className="k-label">Pembelian Online</div><div className="k-val">Akad wakalah sesuai syariah</div></div>
+              </div>
+            </div>
+            <div className="soc-row ao d2">
+              <a href={IG_LINK} target="_blank" rel="noopener" className="soc-btn"><IcoIg/> Instagram</a>
+              <a href={WA_GROUP} target="_blank" rel="noopener" className="soc-btn"><IcoWa s={14}/> Grup WA</a>
+              <a href={WA_CHAT} target="_blank" rel="noopener" className="soc-btn"><IcoPhone/> Chat Admin</a>
+            </div>
+          </div>
+          <div>
+            <div className="gallery-row ao-r d2">
+              <img src="emas1.jpg" alt="Emas Antam LM"/>
+              <img src="emas2.jpg" alt="Emas Batangan ANTAM"/>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ====== CTA ====== */
+function Cta(){
+  const r=useMultiReveal();
+  return(
+    <section className="cta-sec" ref={r}>
+      <div className="mx">
+        <div className="cta-inner ao">
+          <h2>Siap Memulai Investasi <em>Emas?</em></h2>
+          <p>Gabung grup WhatsApp kami untuk update harga harian, random sale, dan konsultasi gratis.</p>
+          <div className="cta-btns">
+            <a href={WA_GROUP} target="_blank" rel="noopener" className="btn-gold"><IcoWa s={14}/> Gabung Grup WA</a>
+            <a href="#order" className="btn-ghost">Pesan Sekarang</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ====== FOOTER ====== */
+function Foot({go}){
+  return(
+    <footer className="foot">
+      <div className="mx">
+        <div className="foot-top">
+          <div>
+            <a href="#home" onClick={go('home')} className="logo-wrap">
+              <div className="logo-mark" style={{borderColor:'rgba(160,133,53,.25)'}}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><line x1="12" y1="22" x2="12" y2="15.5"/><line x1="22" y1="8.5" x2="12" y2="15.5"/><line x1="2" y1="8.5" x2="12" y2="15.5"/></svg></div>
+              <div><div className="logo-t" style={{color:'var(--text-inv)'}}>Antam Malang</div><div className="logo-s">antammalang.id</div></div>
+            </a>
+            <p className="foot-about">Jual beli emas ANTAM terpercaya di Singosari, Malang. COD, No DP, akad wakalah sesuai syariah. Emas batangan LM bersertifikat.</p>
+          </div>
+          <div className="foot-cols">
+            <div><h4>Navigasi</h4><a href="#harga">Harga</a><a href="#order">Pesan</a><a href="#keunggulan">Keunggulan</a><a href="#syariah">Syariah</a></div>
+            <div><h4>Layanan</h4><a href="#buyback">Buyback</a><a href="#faq">FAQ</a><a href="#kontak">Kontak</a></div>
+            <div><h4>Ikuti Kami</h4><a href={IG_LINK} target="_blank" rel="noopener">Instagram</a><a href={WA_GROUP} target="_blank" rel="noopener">Grup WA</a></div>
+          </div>
+        </div>
+        <div className="foot-bottom">
+          <p>&copy; 2026 antammalang.id — All rights reserved.</p>
+          <p>Bukan situs resmi PT ANTAM. Kami adalah mitra penjual produk Logam Mulia ANTAM.</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+/* ====== FAB ====== */
+function Fab(){
+  return(
+    <a href={WA_CHAT} target="_blank" rel="noopener" className="fab" aria-label="WhatsApp">
+      <IcoWa s={22}/>
+      <span className="fab-tip">Chat Kami</span>
+    </a>
+  );
+}
+
+/* RENDER */
+const root=ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App/>);
+</script>
+</body>
+</html>
